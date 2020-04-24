@@ -12,30 +12,30 @@ The URL path of `search.json`, or you can load the JSON file in advance and pass
 ## template (String) [optional]
 The presentation style template of the search results needs to contain complete HTML tags. Use {...} to represent page attributes in the template.
 
-E.g.:
+E.g.
 ```html
-<li> <a href="{url}"> {title} </a> </ li>
+<li> <a href="{url}"> {title} </a> </li>
 ```
 Among them, `{url}` and `{title}` will be replaced with the address and title of the search result. Similarly, you can also use `{category}`, `{tags}`, `{date}`, `{content}`, etc. Not only that, you can also add custom fields in `search.json`, and reference them here in the form of `{field_name} `.
 
 The default template is:
 ```html
-<p> <a href="{url}"> {title} </a> </ p>
+<p> <a href="{url}"> {title} </a> </p>
 ```
 
 ## templateMiddleWare (function: Object, String-> String) [optional]
 Specifies how to get a field from a JSON object. The default version is as follows:
 ```javascript
 function defaultTemplateMiddleware (page, field) {
-    return page [field];
+    return page[field];
 }
 ```
 You can use this configuration item to achieve some display effects, for example, for full-text search containing `content`, only the first 100 words of the text are displayed.
 ```javascript
 function customTemplateMiddleware (page, field) {
     if (field === 'content')
-        return page.content.slice (0, 100) + '……';
-    return page [field];
+        return page.content.slice(0, 100) + '...';
+    return page[field];
 }
 ```
 
@@ -45,8 +45,8 @@ The text displayed when the search result is not found. It can be a plain text o
 ## segmenter (function: String-> Promise <Array [String]>) [optional]
 Custom word breaker.
 
-If this item is not passed in, the default tokenizer will call the API of [pullword] (http://api.pullword.com) to extract keywords and remove stop words. Currently, it supports Chinese and English.
-*(Thanks for the online word segmentation API provided by Dr. Liang Bin of Tsinghua University and the remote data interface proxy service provided by [@xCss] (https://github.com/xCss).)*
+If this item is not passed in, the default tokenizer will call the API of [pullword](http://api.pullword.com) to extract keywords and remove stop words. Currently, it supports Chinese and English.
+*(Thanks for the online word segmentation API provided by Dr. Liang Bin of Tsinghua University and the remote data interface proxy service provided by [@xCss](https://github.com/xCss).)*
 
 The tokenizer is a function that takes a string parameter and returns a `Promise`, which should return an array of strings in `resolve`, representing the extracted keyword list.
 
